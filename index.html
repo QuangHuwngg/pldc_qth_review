@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Trắc nghiệm Quản trị học &amp; Pháp luật đại cương (650 câu có đáp án)</title>
+  <meta name="description" content="Hệ thống luyện tập trắc nghiệm trực tuyến miễn phí 650 câu hỏi có đáp án môn Quản trị học (400 câu) và Pháp luật đại cương (250 câu). Hỗ trợ random đề thi thử 25 câu, chấm điểm thang 10 và ôn lại câu sai." />
+  <meta name="keywords" content="trắc nghiệm quản trị học, trắc nghiệm pháp luật đại cương, ôn tập quản trị học, ôn tập pháp luật đại cương, đề thi thử trắc nghiệm 25 câu, ngân hàng câu hỏi trắc nghiệm" />
+  <meta name="author" content="Nguyễn Quang Hưng" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Open Graph (Facebook / Zalo / Messenger) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Ôn tập Trắc nghiệm – Nguyễn Quang Hưng" />
+  <meta property="og:title" content="Ôn tập Trắc nghiệm Quản trị học &amp; Pháp luật đại cương (650 câu)" />
+  <meta property="og:description" content="Luyện thi trắc nghiệm 400 câu Quản trị học và 250 câu Pháp luật đại cương. Tạo đề ngẫu nhiên 25 câu, chấm điểm ngay hoặc nộp bài mới chấm." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ôn tập Trắc nghiệm Quản trị học &amp; Pháp luật đại cương" />
+  <meta name="twitter:description" content="650 câu hỏi trắc nghiệm có đáp án, random đề 25 câu và chấm điểm thang 10." />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data (Schema.org SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Ôn tập Trắc nghiệm Quản trị học & Pháp luật đại cương",
+    "description": "Ứng dụng web luyện thi trắc nghiệm trực tuyến 650 câu hỏi môn Quản trị học và Pháp luật đại cương, hỗ trợ tạo đề ngẫu nhiên 25 câu và chấm điểm thang 10.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "inLanguage": "vi",
+    "author": {
+      "@type": "Person",
+      "name": "Nguyễn Quang Hưng"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "VND"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <nav class="topbar" aria-label="Điều hướng chính">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 class="brand-title">Ôn tập Trắc nghiệm</h1>
+          <span class="brand-sub">Quản trị học &amp; Pháp luật đại cương · 650 câu</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="author-badge">Web tạo bởi Nguyễn Quang Hưng</span>
+        <button id="themeToggleBtn" type="button" class="btn-ghost" title="Đổi giao diện Sáng / Tối">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="hide-xs">Tối</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Control Card -->
+    <header class="card hero-card">
+      <!-- Step 1: Subject -->
+      <div class="subject-grid" role="tablist" aria-label="Chọn môn học">
+        <button id="subBtn_qth" type="button" role="tab" class="subject-btn">
+          <div class="subject-left">
+            <span class="subject-icon" aria-hidden="true">📊</span>
+            <div>
+              <div class="subject-name">Quản trị học</div>
+              <div class="subject-meta">4 Chương · Cơ bản &amp; Nâng cao</div>
+            </div>
+          </div>
+          <span class="subject-count">400 câu</span>
+        </button>
+
+        <button id="subBtn_pldc" type="button" role="tab" class="subject-btn">
+          <div class="subject-left">
+            <span class="subject-icon" aria-hidden="true">⚖️</span>
+            <div>
+              <div class="subject-name">Pháp luật đại cương</div>
+              <div class="subject-meta">5 Chương · Lý thuyết &amp; Vận dụng</div>
+            </div>
+          </div>
+          <span class="subject-count">250 câu</span>
+        </button>
+      </div>
+
+      <!-- Step 2: Deck Type & Grading Mode -->
+      <div class="quick-bar">
+        <div class="control-group">
+          <span class="group-label">Đề bài:</span>
+          <div class="segmented" role="group" aria-label="Chọn số lượng câu">
+            <button id="presetRandom25" type="button" class="seg-btn">🎲 Random 25 câu</button>
+            <button id="presetAll" type="button" class="seg-btn">📚 Làm tất cả</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="group-label">Chấm điểm:</span>
+          <div class="segmented" role="group" aria-label="Chế độ chấm điểm">
+            <button id="modePracticeBtn" type="button" class="seg-btn">⚡ Chấm ngay</button>
+            <button id="modeExamBtn" type="button" class="seg-btn">📝 Nộp mới chấm</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Compact Inline Filters -->
+      <div class="inline-filters">
+        <label class="inline-field">
+          <span class="field-label">Chương</span>
+          <select id="chapterSelect" class="select"></select>
+        </label>
+
+        <label id="levelWrap" class="inline-field">
+          <span class="field-label">Mức độ</span>
+          <select id="levelSelect" class="select">
+            <option value="ALL">Tất cả (Cơ bản + Nâng cao)</option>
+            <option value="cb">Chỉ Cơ bản</option>
+            <option value="nc">Chỉ Nâng cao</option>
+          </select>
+        </label>
+
+        <label class="inline-field inline-field-sm">
+          <span class="field-label">Hiển thị</span>
+          <select id="viewSelect" class="select">
+            <option value="single">Từng câu</option>
+            <option value="list">Tất cả câu</option>
+          </select>
+        </label>
+
+        <div class="inline-checks">
+          <label class="check-label">
+            <input id="shuffleQ" type="checkbox" />
+            <span>Trộn câu</span>
+          </label>
+          <label class="check-label">
+            <input id="shuffleOpt" type="checkbox" />
+            <span>Trộn đáp án</span>
+          </label>
+          <button id="restartBtn" type="button" class="btn btn-secondary btn-sm">↻ Làm lại</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress & Live Stats Bar -->
+    <section class="card stats-card" aria-label="Tiến độ làm bài">
+      <div class="stats-row">
+        <div class="stats-items">
+          <span class="stat-pill">Đã làm: <strong id="statAnswered" class="tabular">0 / 0</strong></span>
+          <span id="statCorrectWrap" class="stat-pill stat-pill-correct">Đúng: <strong id="statCorrect" class="tabular">0</strong></span>
+          <span id="statWrongWrap" class="stat-pill stat-pill-wrong">Sai: <strong id="statWrong" class="tabular">0</strong></span>
+          <span id="statScoreWrap" class="stat-pill stat-pill-score">Điểm: <strong id="statScore" class="tabular">0.00 / 10</strong></span>
+        </div>
+
+        <button id="submitBtn" type="button" class="btn btn-primary btn-sm">Nộp bài &amp; Chấm điểm</button>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Result Summary Banner -->
+    <section id="resultBanner" class="card result-card hidden" aria-label="Kết quả bài làm">
+      <div class="result-hero">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-bg" cx="50" cy="50" r="42" />
+            <circle id="scoreRingFill" class="ring-fill" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+          </svg>
+          <div class="score-ring-text">
+            <span id="resultScoreBig" class="score-big tabular">0.0</span>
+            <span class="score-denom">/ 10</span>
+          </div>
+        </div>
+
+        <div class="result-info">
+          <div class="result-title-row">
+            <h2 class="result-title">Kết quả bài làm</h2>
+            <span id="resultRankBadge" class="rank-badge"></span>
+          </div>
+          <p id="resultSubtitle" class="subtitle"></p>
+          <div class="action-group result-actions">
+            <button id="retryWrongBtn" type="button" class="btn btn-primary hidden">Ôn lại các câu sai</button>
+            <button id="newRandom25Btn" type="button" class="btn btn-secondary">🎲 Random 25 câu mới</button>
+            <button id="retryAllBtn" type="button" class="btn btn-outline">↻ Làm lại đề này</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-filters">
+        <span class="field-label">Lọc xem lại:</span>
+        <button type="button" data-rfilter="all" class="rfilter-btn">Tất cả</button>
+        <button type="button" data-rfilter="wrong" class="rfilter-btn">Chỉ câu sai</button>
+        <button type="button" data-rfilter="correct" class="rfilter-btn">Chỉ câu đúng</button>
+      </div>
+
+      <div id="sectionBreakdown" class="breakdown-grid"></div>
+    </section>
+
+    <!-- Main Layout: Questions + Navigator -->
+    <div class="main-grid">
+      <main id="quizContainer" class="quiz-col"></main>
+
+      <aside id="navPanel" class="card nav-col" aria-label="Bảng điều hướng câu hỏi">
+        <div class="nav-header">
+          <h3>Danh sách câu hỏi</h3>
+          <span id="navCount" class="subtitle tabular"></span>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+        <div class="legend">
+          <span><i class="dot dot-idle"></i>Chưa làm</span>
+          <span><i class="dot dot-selected"></i>Đã chọn</span>
+          <span><i class="dot dot-correct"></i>Đúng</span>
+          <span><i class="dot dot-wrong"></i>Sai</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SEO-Friendly Footer -->
+    <footer class="site-footer">
+      <p>Hệ thống ôn tập trắc nghiệm trực tuyến môn <strong>Quản trị học</strong> (400 câu) &amp; <strong>Pháp luật đại cương</strong> (250 câu) · Web tạo bởi <strong>Nguyễn Quang Hưng</strong>.</p>
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <h3 id="confirmTitle" class="modal-title">Xác nhận nộp bài?</h3>
+      <p id="confirmDesc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" type="button" class="btn btn-outline">Quay lại làm tiếp</button>
+        <button id="confirmOkBtn" type="button" class="btn btn-primary">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

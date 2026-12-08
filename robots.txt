@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sau khi public web, thay đổi URL bên dưới thành tên miền thật của bạn
+# Sitemap: https://your-domain.com/sitemap.xml
